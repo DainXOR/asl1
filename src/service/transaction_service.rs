@@ -11,7 +11,7 @@ pub struct TransactionService {
 
 impl TransactionService {
     pub fn new(transaction_repo: TransactionRepository, customer_repo: CustomerRepository) -> Self {
-        Self { transaction_repo: transaction_repo, customer_repo: customer_repo }
+        Self { transaction_repo, customer_repo }
     }
 
     pub async fn create(&self, transaction_request: TransactionRequestDTO) -> Result<TransactionDTO, DbErr> {
@@ -42,6 +42,11 @@ impl TransactionService {
         let created = self.transaction_repo.create(transaction).await?;
 
         Ok(created.into())
+    }
+
+    pub async fn find_by_id(&self, id: u32) -> Option<TransactionDTO> {
+        let transaction = self.transaction_repo.find_by_id(id).await?;
+        Some(transaction.into())
     }
 }
 

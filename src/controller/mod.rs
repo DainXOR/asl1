@@ -1,2 +1,2 @@
-mod customer_controller;
-mod transaction_controller;
+pub mod customer_controller;
+pub mod transaction_controller;
